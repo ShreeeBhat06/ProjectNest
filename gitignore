@@ -1,0 +1,47 @@
+# ========================
+# Maven Build Output
+# ========================
+target/
+*.jar
+*.war
+*.ear
+*.class
+
+# ========================
+# IDE Files
+# ========================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# ========================
+# Spring Boot
+# ========================
+# Real config with credentials — never commit this
+src/main/resources/application.properties
+application-local.properties
+application-prod.properties
+*.env
+
+# ========================
+# OS Files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Logs
+# ========================
+*.log
+logs/
+
+# ========================
+# Maven Wrapper (optional)
+# ========================
+!.mvn/wrapper/maven-wrapper.jar

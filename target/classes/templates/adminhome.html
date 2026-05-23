@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+  <link rel="stylesheet" th:href="@{/custom.css}">
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const metrics = document.querySelector('section.metrics');
+      if (metrics) {
+        metrics.style.opacity = 0;
+        metrics.style.transition = 'opacity 1s';
+        setTimeout(() => { metrics.style.opacity = 1; }, 100);
+      }
+    });
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Admin Navbar -->
+<div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+  
+  
+
+    <!-- Background Image -->
+  <div class="absolute inset-0 -z-10">
+    <img th:src="@{/images/Admin.jpg}" alt="Admin Background"
+         class="w-full h-full object-cover opacity-30 mt-6" />
+  </div>
+
+  <!-- Overlay Content -->
+  <div class="relative z-10 flex flex-col items-center p-8">
+
+    <!-- Page Title -->
+    <h2 class="text-3xl font-extrabold text-center mb-8 text-gray-800 drop-shadow-lg">
+      Admin Dashboard
+    </h2>
+
+    <!-- Metrics Section -->
+    <section class="metrics grid grid-cols-2 gap-6 bg-white/90 rounded-2xl shadow-2xl p-8 max-w-xl w-full">
+      <div class="flex flex-col items-center">
+        <span class="text-2xl font-bold text-blue-600" th:text="${totalStudents}">0</span>
+        <span class="text-gray-700">Students</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="text-2xl font-bold text-purple-600" th:text="${totalFaculty}">0</span>
+        <span class="text-gray-700">Faculty</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="text-2xl font-bold text-pink-600" th:text="${totalProjects}">0</span>
+        <span class="text-gray-700">Projects</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="text-2xl font-bold text-green-600" th:text="${totalPortfolios}">0</span>
+        <span class="text-gray-700">Portfolios</span>
+      </div>
+    </section>
+
+    <!-- Links -->
+    <section class="links flex flex-wrap justify-center gap-4 mt-8">
+  <a th:href="@{/viewallstus}" class="px-5 py-2 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition">All Students</a>
+  <a th:href="@{/viewallfaculties}" class="px-5 py-2 bg-green-100 text-green-700 rounded hover:bg-green-200 transition">All Faculty</a>
+  <a th:href="@{/admin/projects}" class="px-5 py-2 bg-cyan-100 text-cyan-700 rounded hover:bg-cyan-200 transition">All Projects</a>
+  <a th:href="@{/portfolios-view}" class="px-5 py-2 bg-pink-100 text-pink-700 rounded hover:bg-pink-200 transition">All Portfolios</a>
+   <a th:href="@{/updatefacstatus}" class="px-5 py-2 bg-yellow-100 text-yellow-700 rounded hover:bg-yellow-200 transition">Approve Faculty</a>
+      <a th:href="@{/updatestudentstatus}" class="px-5 py-2 bg-orange-100 text-orange-700 rounded hover:bg-orange-200 transition">Approve Students</a>
+
+
+  <!-- <a th:href="@{/deletefac}" class="px-5 py-2 bg-red-100 text-red-700 rounded hover:bg-red-200 transition">Delete Faculty</a>
+  <a th:href="@{/deletestu}" class="px-5 py-2 bg-red-100 text-red-700 rounded hover:bg-red-200 transition">Delete Student</a> -->
+
+</section>
+
+  
+  </div>
+ 
+
+
+  <!-- Footer -->
+  <div class="relative z-10 mt-auto text-black-500">
+    <div th:replace="~{fragments/footer :: footer}"></div>
+  </div>
+  
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Faculty Status</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Admin Navbar -->
+<div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-10">
+    <h3 class="text-2xl font-bold text-center mb-8 underline">Update Faculty Status</h3>
+
+    <!-- Faculty Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full border border-gray-300 bg-white shadow-lg rounded-lg">
+        <thead class="bg-gray-800 text-white">
+          <tr>
+            <th class="px-4 py-2 border">ID</th>
+            <th class="px-4 py-2 border">Name</th>
+            <th class="px-4 py-2 border">Gender</th>
+            <th class="px-4 py-2 border">Date of Birth</th>
+            <th class="px-4 py-2 border">Department</th>
+            <th class="px-4 py-2 border">Location</th>
+            <th class="px-4 py-2 border">Email</th>
+            <th class="px-4 py-2 border">Contact</th>
+            <th class="px-4 py-2 border">Status</th>
+            <th class="px-4 py-2 border">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="fac : ${faclist}" class="odd:bg-white even:bg-gray-100">
+            <td class="px-4 py-2 border" th:text="${fac.id}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.name}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.gender}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.dateofbirth}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.department}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.location}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.email}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.contact}"></td>
+            <td class="px-4 py-2 border" th:text="${fac.status}"></td>
+            <td class="px-4 py-2 border space-x-2">
+              <a th:href="@{/updatestatus(id=${fac.id}, status='Accepted')}"
+                 class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 transition">
+                Accept
+              </a>
+              <a th:href="@{/updatestatus(id=${fac.id}, status='Rejected')}"
+                 class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition">
+                Reject
+              </a>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(faclist)}">
+            <td colspan="10" class="text-center text-gray-500 py-4">
+              --- No pending faculty to approve! ---
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

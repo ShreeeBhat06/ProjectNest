@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Student</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Admin Navbar -->
+<div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+
+  <main class="flex-grow container mx-auto px-4 py-8">
+    <h3 class="text-2xl font-semibold text-center mb-8 underline">Delete Student</h3>
+
+    <div class="overflow-x-auto">
+      <table class="min-w-full border border-gray-300 bg-white shadow-md rounded-lg">
+        <thead class="bg-gray-800 text-white">
+          <tr>
+            <th class="px-4 py-2 border">Sr. No.</th>
+            <th class="px-4 py-2 border">Name</th>
+            <th class="px-4 py-2 border">Gender</th>
+            <th class="px-4 py-2 border">Date of Birth</th>
+            <th class="px-4 py-2 border">Department</th>
+            <th class="px-4 py-2 border">Location</th>
+            <th class="px-4 py-2 border">Email</th>
+            <th class="px-4 py-2 border">Contact</th>
+            <th class="px-4 py-2 border">Status</th>
+            <th class="px-4 py-2 border">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="stu, loop : ${stulist}" 
+              th:class="${loop.index % 2 == 0} ? 'bg-gray-50' : 'bg-white'">
+            <td class="px-4 py-2 border" th:text="${loop.index + 1}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.name}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.gender}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.dateofbirth}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.department}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.location}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.email}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.contact}"></td>
+            <td class="px-4 py-2 border" th:text="${stu.status}"></td>
+            <td class="px-4 py-2 border">
+              <a th:href="@{'/deletes?id=' + ${stu.id}}"
+                 class="text-red-600 hover:text-red-800 font-semibold">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+         <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

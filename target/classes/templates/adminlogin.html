@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Include main navbar fragment -->
+  <div th:replace="~{fragments/mainnavbar :: navbar}"></div>
+
+  <!-- Page Title -->
+  <h2 class="text-center text-xl text-gray-700 underline mt-6 mb-4">Admin Login</h2>
+
+  <div class="flex flex-col md:flex-row justify-center items-center gap-8 px-6">
+
+    <!-- Error Message -->
+    <h4 th:if="${param.error}" 
+        class="text-red-600 text-center font-medium">
+        Invalid username or password
+    </h4>
+    <h4 th:if="${param.logout}" 
+        class="text-green-600 text-center font-medium">
+        You have been logged out successfully
+    </h4>
+
+    <!-- Login Form -->
+    <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
+      <!-- ✅ action now matches loginProcessingUrl -->
+      <form method="post" th:action="@{/adminlogin}" class="space-y-6">
+        <h3 class="text-xl font-semibold mb-2">Glad you're back!</h3>
+
+        <div>
+          <label for="username" class="block font-medium">Enter Username</label>
+          <input type="text" id="username" name="username" required
+                 class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-300" />
+        </div>
+
+        <div>
+          <label for="password" class="block font-medium">Enter Password</label>
+          <input type="password" id="password" name="password" required
+                 class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-300" />
+        </div>
+
+        <!-- <div class="flex items-center space-x-2">
+          <input type="checkbox" id="remember-me" name="remember-me"
+                 class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+          <label for="remember-me" class="text-sm text-gray-700">Remember Me</label>
+        </div> -->
+
+        <div class="flex justify-between">
+          <input type="submit" value="Login"
+                 class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" />
+          <input type="reset" value="Clear"
+                 class="bg-gray-300 text-black px-4 py-2 rounded hover:bg-gray-400" />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

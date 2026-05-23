@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Upload Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Include student navbar fragment -->
+<div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-8">
+    <h3 class="text-2xl font-semibold text-center mb-8 underline">Upload Project</h3>
+
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+      <form th:action="@{/uploadproject}" method="post" enctype="multipart/form-data" class="space-y-6">
+        
+        <!-- Hidden Student ID -->
+        <input type="hidden" name="studentId" th:value="${student.id}" />
+
+        <div>
+          <label for="projectnumber" class="block font-medium">Project Number</label>
+          <input type="text" id="projectnumber" name="projectnumber" required
+                 class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-300" />
+        </div>
+
+        <div>
+          <label for="projectname" class="block font-medium">Project Name</label>
+          <input type="text" id="projectname" name="projectname" required
+                 class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-300" />
+        </div>
+
+        <div>
+          <label for="projectdescription" class="block font-medium">Description</label>
+          <textarea id="projectdescription" name="projectdescription" required
+                    class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-300"></textarea>
+        </div>
+
+        <div>
+    <label for="file" class="block font-medium mb-1">Upload Project File</label>
+    <input type="file" id="file" name="file" required
+           accept=".pdf,.zip,.docx,.pptx"
+           class="w-full border border-gray-300 px-3 py-2 rounded focus:outline-none focus:ring focus:ring-blue-300" />
+    <p class="text-sm text-gray-500 mt-1">
+        Allowed: PDF, ZIP, DOCX, PPTX
+    </p>
+</div>
+
+
+       <div>
+  <label for="department" class="block font-medium">Department</label>
+  <select id="department" name="department" required
+          class="w-full border px-3 py-2 rounded focus:outline-none focus:ring focus:border-blue-300">
+    <option value="" disabled selected>Select Department</option>
+    <option value="MCA">MCA</option>
+    <option value="MBA">MBA</option>
+    <option value="BCA">BCA</option>
+    <option value="BBA">BBA</option>
+	<option value="BSC">BSC</option>
+  </select>
+</div>
+
+
+
+        <div class="flex justify-center pt-4">
+          <input type="submit" value="Upload Project"
+                 class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600" />
+        </div>
+      </form>
+
+      <!-- Error/Success Messages -->
+      <div th:if="${errorMessage}" class="text-red-600 text-center mt-4 font-semibold">
+    <span th:text="${errorMessage}"></span>
+</div>
+
+<div th:if="${successMessage}" class="text-green-600 text-center mt-4 font-semibold">
+    <span th:text="${successMessage}"></span>
+</div>
+
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Projects (Admin)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Admin Navbar -->
+  <div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+
+  <main class="flex-grow container mx-auto px-4 py-10">
+    <h3 class="text-2xl font-bold text-center mb-6 underline">All Student Projects</h3>
+
+    <div th:if="${#lists.isEmpty(projects)}" class="bg-white max-w-xl mx-auto p-6 text-center rounded shadow">
+      <p class="text-gray-700 text-lg">No projects uploaded yet.</p>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(projects)}" class="overflow-x-auto shadow-lg rounded-lg">
+      <table class="min-w-full border border-gray-300 bg-white">
+        <thead class="bg-gray-800 text-white">
+          <tr>
+            <th class="px-4 py-2 border">Student</th>
+            <th class="px-4 py-2 border">Project No.</th>
+            <th class="px-4 py-2 border">Name</th>
+            <th class="px-4 py-2 border">Description</th>
+            <th class="px-4 py-2 border">Faculty</th>
+            <th class="px-4 py-2 border">File</th>
+            <th class="px-4 py-2 border">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="project : ${projects}" class="odd:bg-white even:bg-gray-100 hover:bg-gray-50">
+            <td class="px-4 py-2 border" th:text="${project.student.name}">Student Name</td>
+            <td class="px-4 py-2 border" th:text="${project.projectNumber}">P-001</td>
+            <td class="px-4 py-2 border" th:text="${project.name}">Project Title</td>
+            <td class="px-4 py-2 border" th:text="${project.description}">Description</td>
+
+            <!-- Faculty Assigned or Not -->
+            <td class="px-4 py-2 border">
+              <span th:if="${project.faculty != null}" th:text="${project.faculty.name}">Dr. Smith</span>
+              <span th:if="${project.faculty == null}" class="text-red-600 font-medium">Not Assigned</span>
+            </td>
+
+            <!-- Download -->
+            <td class="px-4 py-2 border text-blue-600 underline">
+              <a th:href="@{'/admin/download/' + ${project.id}}" class="font-medium hover:underline">Download</a>
+            </td>
+
+            <!-- Assign Button -> Opens Modal -->
+            <td class="px-4 py-2 border">
+              <button type="button"
+                      class="bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700 text-sm"
+                      th:attr="data-projectid=${project.id}"
+                      onclick="openAssignModal(this)">
+                Assign Faculty
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Assign Modal -->
+  <div id="assignModal" class="fixed inset-0 flex items-center justify-center bg-black/40 hidden z-50">
+    <div class="bg-white rounded-lg w-full max-w-md p-6">
+      <h3 class="text-lg font-semibold mb-4">Assign Faculty</h3>
+
+      <form th:action="@{/admin/assign-faculty}" method="post" class="space-y-4">
+        <!-- hidden projectId updated by JS -->
+        <input type="hidden" name="projectId" id="modalProjectId" />
+
+        <div>
+          <label for="facultyId" class="block text-sm font-medium text-gray-700">Select Faculty</label>
+          <select id="facultyId" name="facultyId" required
+                  class="mt-1 block w-full border rounded px-3 py-2">
+            <option value="" disabled selected>-- Select Faculty --</option>
+            <option th:each="f : ${facultyList}" th:value="${f.id}" th:text="${f.name}">Dr. X</option>
+          </select>
+        </div>
+
+        <div class="flex justify-end space-x-2">
+          <button type="button" class="px-4 py-2 border rounded" onclick="closeAssignModal()">Cancel</button>
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+  <script>
+    function openAssignModal(btn) {
+      const projectId = btn.getAttribute('data-projectid');
+      document.getElementById('modalProjectId').value = projectId;
+      document.getElementById('assignModal').classList.remove('hidden');
+    }
+    function closeAssignModal() {
+      document.getElementById('assignModal').classList.add('hidden');
+      document.getElementById('modalProjectId').value = '';
+      document.getElementById('facultyId').selectedIndex = 0;
+    }
+    // close on ESC
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAssignModal(); });
+  </script>
+</body>
+</html>
