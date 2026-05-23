@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Student Navbar -->
+<div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-10">
+    <h3 class="text-2xl font-bold text-center mb-10 underline">My Profile</h3>
+
+    <!-- Profile Card -->
+    <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-lg p-8">
+      <dl class="space-y-4">
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">ID:</dt>
+          <dd th:text="${student.id}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Name:</dt>
+          <dd th:text="${student.name}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Gender:</dt>
+          <dd th:text="${student.gender}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Date of Birth:</dt>
+          <dd th:text="${student.dateofbirth}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Department:</dt>
+          <dd th:text="${student.department}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Location:</dt>
+          <dd th:text="${student.location}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Email:</dt>
+          <dd th:text="${student.email}"></dd>
+        </div>
+        <div class="flex justify-between border-b pb-2">
+          <dt class="font-semibold">Contact:</dt>
+          <dd th:text="${student.contact}"></dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="font-semibold">Status:</dt>
+          <dd th:text="${student.status}"></dd>
+        </div>
+      </dl>
+    </div>
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

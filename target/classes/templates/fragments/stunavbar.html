@@ -1,0 +1,57 @@
+<!-- src/main/resources/templates/fragments/studentnavbar.html -->
+<nav th:fragment="stunavbar" class="bg-gradient-to-r from-blue-600 to-indigo-700 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a th:href="@{/stuhome}">
+          <img th:src="@{/images/logo.jpg}" alt="ProjectNest Logo"
+               class="h-10 w-auto rounded-md shadow-md hover:scale-105 transition-transform duration-200"/>
+        </a>
+      </div>
+
+      <!-- Nav Links -->
+      <div class="hidden md:flex space-x-6">
+        <!-- <a th:href="@{/stuhome}" class="text-white hover:text-yellow-300 font-medium transition">Home</a>
+        <a th:href="@{/stuprofile}" class="text-white hover:text-yellow-300 font-medium transition">Profile</a>
+        <a th:href="@{/updatestu}" class="text-white hover:text-yellow-300 font-medium transition">Update Profile</a>
+        <a th:href="@{/addproject}" class="text-white hover:text-yellow-300 font-medium transition">Add Project</a>
+        <a th:href="@{/addportfolio}" class="text-white hover:text-yellow-300 font-medium transition">Add Portfolio</a>
+        <a th:href="@{/viewmyprojects}" class="text-white hover:text-yellow-300 font-medium transition">My Projects</a> -->
+        <a th:href="@{/stulogout}" class="text-red-300 hover:text-red-500 font-semibold transition ">Logout</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button id="menu-btn" class="text-white focus:outline-none" aria-label="Toggle navigation">
+          <!-- Hamburger Icon -->
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2">
+    <!-- <a th:href="@{/student-home}" class="block text-white hover:text-yellow-300">Home</a>
+    <a th:href="@{/student-profile}" class="block text-white hover:text-yellow-300">View Profile</a>
+    <a th:href="@{/updatestu}" class="block text-white hover:text-yellow-300">Update Profile</a>
+    <a th:href="@{/addproject}" class="block text-white hover:text-yellow-300">Add Project</a>
+    <a th:href="@{/addportfolio}" class="block text-white hover:text-yellow-300">Add Portfolio</a>
+    <a th:href="@{/my-projects}" class="block text-white hover:text-yellow-300">My Projects</a> -->
+    <a th:href="@{/stulogout}" class="block text-red-300 hover:text-red-500">Logout</a>
+  </div>
+
+  <!-- Script for mobile toggle -->
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</nav>

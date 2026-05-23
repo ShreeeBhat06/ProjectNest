@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Navbar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <!-- Admin Navbar Fragment -->
+   <nav th:fragment="navbar" class="bg-gradient-to-r from-indigo-600 to-purple-700 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+       
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+          <a th:href="@{/}">
+            <img th:src="@{/images/logo.jpg}" alt="ProjectNest"
+                 class="h-10 w-auto rounded-md shadow-md hover:scale-105 transition-transform duration-200"/>
+          </a>
+        </div>
+
+        <!-- Nav Links -->
+        <div class="hidden md:flex space-x-8">
+          <a th:href="@{/adminhome}" 
+             class="text-white hover:text-yellow-300 font-medium transition-colors">Home</a>
+
+          <!-- Faculty Dropdown -->
+          <div class="relative group">
+            <button class="text-white hover:text-yellow-300 font-medium">Faculty ▾</button>
+            <div class="absolute hidden group-hover:block bg-white text-gray-800 mt-2 rounded shadow-lg w-56">
+              <a th:href="@{/facreg}" class="block px-4 py-2 hover:bg-gray-100">Faculty Registration</a>
+              <a th:href="@{/viewallfacs}" class="block px-4 py-2 hover:bg-gray-100">View All Faculties</a>
+              <a th:href="@{/deletefac}" class="block px-4 py-2 hover:bg-gray-100">Delete Faculty</a>
+              <a th:href="@{/updatefacstatus}" class="block px-4 py-2 hover:bg-gray-100">Update Faculty Status</a>
+            </div>
+          </div>
+
+          <!-- Student Dropdown -->
+          <div class="relative group">
+            <button class="text-white hover:text-yellow-300 font-medium">Students ▾</button>
+            <div class="absolute hidden group-hover:block bg-white text-gray-800 mt-2 rounded shadow-lg w-56">
+              <a th:href="@{/stureg}" class="block px-4 py-2 hover:bg-gray-100">Student Registration</a>
+              <a th:href="@{/viewallstus}" class="block px-4 py-2 hover:bg-gray-100">View All Students</a>
+              <a th:href="@{/deletestu}" class="block px-4 py-2 hover:bg-gray-100">Delete Student</a>
+              <a th:href="@{/updatestudentstatus}" class="block px-4 py-2 hover:bg-gray-100">Update Student Status</a>
+            </div>
+          </div>
+
+          <a th:href="@{/adminlogout}" 
+             class="text-red-300 hover:text-red-500 font-semibold transition-colors">Logout</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-white focus:outline-none">
+            <!-- ICON: Hamburger -->
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2">
+      <a th:href="@{/adminhome}" class="block text-white hover:text-yellow-300">Home</a>
+      <a th:href="@{/facreg}" class="block text-white hover:text-yellow-300">Faculty Registration</a>
+      <a th:href="@{/viewallfacs}" class="block text-white hover:text-yellow-300">View All Faculties</a>
+      <a th:href="@{/deletefac}" class="block text-white hover:text-yellow-300">Delete Faculty</a>
+      <a th:href="@{/updatefacstatus}" class="block text-white hover:text-yellow-300">Update Faculty Status</a>
+      <a th:href="@{/stureg}" class="block text-white hover:text-yellow-300">Student Registration</a>
+      <a th:href="@{/viewallstus}" class="block text-white hover:text-yellow-300">View All Students</a>
+      <a th:href="@{/deletestu}" class="block text-white hover:text-yellow-300">Delete Student</a>
+      <a th:href="@{/updatestudentstatus}" class="block text-white hover:text-yellow-300">Update Student Status</a>
+      <a th:href="@{/adminlogout}" class="block text-red-300 hover:text-red-500">Logout</a>
+    </div>
+  </nav>
+     <div th:replace="fragments/footer :: footer"></div>
+
+  <!-- Script for mobile toggle -->
+  <script>
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

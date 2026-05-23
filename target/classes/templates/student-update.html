@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Student Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/PLogo.png}" type="image/x-icon" />
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Student Navbar -->
+<div th:replace="~{fragments/stunavbar :: stunavbar}"></div>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-10">
+    <!-- Error / Info Message -->
+    <h4 th:text="${message}" 
+        class="text-center text-red-600 font-medium mb-6"
+        th:if="${message != null}">
+    </h4>
+
+    <h3 class="text-2xl font-bold text-center mb-8 underline">Update Student Profile</h3>
+
+    <!-- Update Form -->
+    <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-lg p-8">
+      <form method="post" th:action="@{/updatestuprofile}" class="space-y-6">
+
+        <!-- Student ID -->
+        <div>
+          <label for="sid" class="block text-gray-700 font-medium mb-2">Student ID</label>
+          <input type="number" id="sid" name="sid" th:value="${student.id}" readonly required
+                 class="w-full border border-gray-300 rounded px-3 py-2 bg-gray-100"/>
+        </div>
+
+        <!-- Name -->
+        <div>
+          <label for="sname" class="block text-gray-700 font-medium mb-2">Enter Name</label>
+          <input type="text" id="sname" name="sname" th:value="${student.name}" required
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300"/>
+        </div>
+
+        <!-- Gender -->
+        <div>
+          <span class="block text-gray-700 font-medium mb-2">Select Gender</span>
+          <label class="mr-4">
+            <input type="radio" id="male" name="sgender" value="MALE" 
+                   th:checked="${student.gender == 'MALE'}" required/> Male
+          </label>
+          <label class="mr-4">
+            <input type="radio" id="female" name="sgender" value="FEMALE" 
+                   th:checked="${student.gender == 'FEMALE'}" required/> Female
+          </label>
+          <label>
+            <input type="radio" id="others" name="sgender" value="OTHERS" 
+                   th:checked="${student.gender == 'OTHERS'}" required/> Others
+          </label>
+        </div>
+
+        <!-- Date of Birth -->
+        <div>
+          <label for="sdob" class="block text-gray-700 font-medium mb-2">Enter Date of Birth</label>
+          <input type="date" id="sdob" name="sdob" th:value="${student.dateofbirth}" required
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300"/>
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label for="sdept" class="block text-gray-700 font-medium mb-2">Select Department</label>
+          <select id="sdept" name="sdept" required
+                  class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300">
+            <option value="">---Select---</option>
+            <option value="TECHNICAL" th:selected="${student.department == 'TECHNICAL'}">Technical</option>
+            <option value="MARKETING" th:selected="${student.department == 'MARKETING'}">Marketing</option>
+            <option value="SALES" th:selected="${student.department == 'SALES'}">Sales</option>
+          </select>
+        </div>
+
+        <!-- Location -->
+        <div>
+          <label for="slocation" class="block text-gray-700 font-medium mb-2">Enter Location</label>
+          <input type="text" id="slocation" name="slocation" th:value="${student.location}" required
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300"/>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="semail" class="block text-gray-700 font-medium mb-2">Enter Email ID</label>
+          <input type="email" id="semail" name="semail" th:value="${student.email}" readonly required
+                 class="w-full border border-gray-300 rounded px-3 py-2 bg-gray-100"/>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label for="spwd" class="block text-gray-700 font-medium mb-2">Enter Password</label>
+          <input type="password" id="spwd" name="spwd" th:value="${student.password}" required
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300"/>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <label for="scontact" class="block text-gray-700 font-medium mb-2">Enter Contact</label>
+          <input type="text" id="scontact" name="scontact" th:value="${student.contact}" required pattern="[0-9]{10}"
+                 title="Contact number must be exactly 10 digits."
+                 class="w-full border border-gray-300 rounded px-3 py-2 focus:ring focus:ring-blue-300"/>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex justify-between">
+          <input type="submit" value="Update"
+                 class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"/>
+          <input type="reset" value="Clear"
+                 class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400 transition"/>
+        </div>
+      </form>
+    </div>
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectNest | Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Fade-in animation for About section
+      const aboutSection = document.querySelector('#about-section');
+      if (aboutSection) {
+        aboutSection.style.opacity = 0;
+        aboutSection.style.transition = 'opacity 1s';
+        setTimeout(() => { aboutSection.style.opacity = 1; }, 200);
+      }
+    });
+  </script>
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+  <!-- Header -->
+  <header class="flex items-center justify-center py-6 bg-white shadow">
+    <img th:src="@{/images/plogo.jpg}" alt="ProjectNest Logo" class="h-10 mr-3"/>
+    <span class="text-2xl font-bold tracking-tight">ProjectNest</span>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="flex justify-center gap-10 py-4 bg-white shadow-sm text-lg font-medium">
+    <a href="#about-section" class="text-gray-700 hover:text-blue-600 transition">About</a>
+    <a href="#features" class="text-gray-700 hover:text-blue-600 transition">Features</a>
+    <a th:href="@{/adminlogin}" class="text-blue-600 font-semibold">Sign Up</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-blue-50 py-20 text-center">
+    <img th:src="@{/images/plogo.jpg}" alt="ProjectNest Logo" class="w-20 mx-auto mb-6"/>
+    <h1 class="text-4xl font-bold mb-4">A Better Home for Student Projects</h1>
+    <p class="text-gray-600 max-w-2xl mx-auto mb-8">
+      ProjectNest helps students and educators organize, showcase, and share project work in the cleanest digital space possible.
+    </p>
+    <a th:href="@{/adminlogin}" 
+       class="bg-blue-600 text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition">
+      Get Started
+    </a>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="bg-gray-50 py-16">
+    <h2 class="text-2xl font-bold text-center mb-10">Incredibly Simple Features</h2>
+    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto px-6">
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <h3 class="font-semibold mb-2">Effortless Showcasing</h3>
+        <p class="text-gray-600">Highlight all projects—academic or personal—in a clear, streamlined timeline.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <h3 class="font-semibold mb-2">Visible Progress</h3>
+        <p class="text-gray-600">Instantly see growth, iterations, and milestones in a distraction-free view.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow text-center">
+        <h3 class="font-semibold mb-2">Seamless Sharing</h3>
+        <p class="text-gray-600">Collaborate and receive feedback with only the essentials—no clutter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (replaces Steve Jobs + Stories) -->
+  <section id="about-section" class="bg-white py-16 px-6">
+    <h2 class="text-2xl font-bold text-center mb-8">About ProjectNest</h2>
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl p-8">
+      <p class="mb-4 text-gray-700">
+        <strong class="text-blue-700">ProjectNest</strong> is a platform designed to simplify
+        student projects and portfolios. It allows students to showcase their work, faculty to guide projects,
+        and admins to oversee the ecosystem efficiently.
+      </p>
+      <p class="mb-4 text-gray-700">
+        Built with <em>Spring Boot, Thymeleaf, and MySQL</em>, ProjectNest demonstrates a modern architecture
+        suitable for academic and professional use.
+      </p>
+      <p class="text-gray-700">
+        Currently, ProjectNest stores projects and portfolios. Future updates will include file upload
+        support for students to attach reports, code archives, and presentations — making it a complete project showcase platform.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 py-6 text-center text-gray-500 text-sm border-t border-gray-200">
+    &copy; 2025 ProjectNest. All rights reserved.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!-- src/main/resources/templates/fragments/footer.html -->
+<footer th:fragment="footer"
+        class="py-6 text-center text-gray-500 text-sm border-t border-gray-100 mt-auto">
+  <p>&copy; <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}"></span> ProjectNest. All rights reserved.</p>
+  <div class="mt-2 space-x-4">
+    <a th:href="@{/about}" class="hover:underline">About</a>
+    <a th:href="@{/contact}" class="hover:underline">Contact Us</a>
+    <a th:href="@{/privacy}" class="hover:underline">Privacy Policy</a>
+  </div>
+</footer>

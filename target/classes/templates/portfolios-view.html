@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View All Portfolios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+  <!-- Faculty Navbar -->
+<div th:replace="~{fragments/simplenavbar :: simplenavbar}"></div>
+
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-10">
+    <h2 class="text-2xl font-bold text-center mb-8 underline">All Portfolios</h2>
+
+    <!-- Portfolio Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full border border-gray-300 bg-white shadow-lg rounded-lg">
+        <thead class="bg-gray-200 text-gray-800">
+          <tr>
+            <th class="px-4 py-2 border">Portfolio ID</th>
+            <th class="px-4 py-2 border">Role</th>
+            <th class="px-4 py-2 border">Skills</th>
+            <th class="px-4 py-2 border">File</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="portfolio : ${portfoliolist}" class="odd:bg-white even:bg-gray-100 hover:bg-gray-50">
+            <td class="px-4 py-2 border" th:text="${portfolio.id}"></td>
+            <td class="px-4 py-2 border" th:text="${portfolio.role}"></td>
+            <td class="px-4 py-2 border" th:text="${portfolio.skills}"></td>
+            <td class="px-4 py-2 border text-center">
+              <span th:if="${portfolio.file != null}">
+                <a th:href="@{/displayfile(id=${portfolio.id})}" target="_blank"
+                   class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">
+                  View
+                </a>
+              </span>
+              <span th:if="${portfolio.file == null}">
+                No file uploaded
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

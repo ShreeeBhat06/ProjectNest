@@ -116,6 +116,6 @@ This project is licensed under the MIT License.
 
 ## 👤 Author
 
-**Your Name**  
-[GitHub](https://github.com/your-username) • [LinkedIn](https://linkedin.com/in/your-profile)
+**Shreelaxmi Manjunath Bhat** 
+[GitHub](https://github.com/ShreeeBhat06) • [LinkedIn](https://www.linkedin.com/in/shreelaxmibhat/)
 

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Success</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" th:href="@{/images/plogo.jpg}" type="image/x-icon" />
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="bg-white shadow-lg rounded-lg p-8 max-w-md text-center">
+    <!-- Success message -->
+    <p th:text="${message}" class="text-lg text-green-600 font-semibold mb-6"></p>
+
+    <!-- Dynamic login link -->
+    <a th:href="@{${loginUrl}}" 
+       class="inline-block bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 transition">
+      Login Here
+    </a>
+  </div>
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
